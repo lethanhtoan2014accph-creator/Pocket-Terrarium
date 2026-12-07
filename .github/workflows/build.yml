@@ -8,14 +8,25 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: skylyrac/blocksds:latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install BlocksDS toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget xz-utils make git
+          sudo mkdir -p /opt/blocksds
+          sudo chown -R $USER:$USER /opt/blocksds
+          wget -qO- https://github.com/blocksds/sdk/releases/latest/download/blocksds-toolchain-linux-x86_64.tar.xz | tar -xJ -C /opt/blocksds --strip-components=1 || true
+          ls -la /opt/blocksds
+
       - name: Compile NDS ROM
+        env:
+          BLOCKSDS: /opt/blocksds/core
+          BLOCKSDSEXT: /opt/blocksds/external
+          PATH: /opt/blocksds/external/toolchain/gcc/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
         run: make
 
       - name: Upload .nds Artifact

@@ -1,0 +1,25 @@
+name: Build NDS ROM
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile NDS ROM
+        run: make
+
+      - name: Upload .nds Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketTerrarium-NDS
+          path: "*.nds"

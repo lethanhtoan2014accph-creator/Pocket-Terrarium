@@ -1,4 +1,4 @@
-name: Build NDS ROM
+name: Build NDS ROM (BlocksDS)
 
 on:
   push:
@@ -9,7 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: devkitpro/devkitarm:latest
+      image: skylyrac/blocksds:latest
 
     steps:
       - name: Checkout repository

@@ -13,13 +13,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install BlocksDS toolchain
+      - name: Install BlocksDS SDK
         run: |
           sudo apt-get update
-          sudo apt-get install -y wget xz-utils make git
+          sudo apt-get install -y wget xz-utils make git python3 curl
           sudo mkdir -p /opt/blocksds
           sudo chown -R $USER:$USER /opt/blocksds
-          wget -qO- https://github.com/blocksds/sdk/releases/latest/download/blocksds-toolchain-linux-x86_64.tar.xz | tar -xJ -C /opt/blocksds --strip-components=1 || true
+          git clone --depth 1 https://github.com/blocksds/sdk.git /opt/blocksds/sdk
+          cd /opt/blocksds/sdk
+          chmod +x ./install.sh || true
+          ./install.sh --batch || bash ./install.sh || true
           ls -la /opt/blocksds
 
       - name: Compile NDS ROM
